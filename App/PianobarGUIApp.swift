@@ -13,6 +13,9 @@ struct PianobarGUIApp: App {
         // write fails with EPIPE and PianobarCtrl can surface it instead.
         signal(SIGPIPE, SIG_IGN)
         Prefs.registerDefaults()
+        // Before the main window exists, or it restores a broken sidebar
+        // layout saved by the previous run. See the method for why.
+        MainWindowView.discardSavedSplitViewFrames()
         // Touch the registry so its atexit handler is installed before any
         // pianobar child is spawned.
         _ = PianobarPIDRegistry.shared

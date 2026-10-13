@@ -112,6 +112,34 @@ struct MainWindowView: View {
                 applyAutoCollapse(width: geo.size.width)
                 syncWindowWidth(to: visibility)
             }
+            // Signing out or retrying a failed start swaps this view out and
+            // builds a fresh split view later in the same session, which would
+            // restore whatever was saved meanwhile.
+            .onDisappear { Self.discardSavedSplitViewFrames() }
+        }
+    }
+
+    /// Delete the column frames AppKit autosaves for the split view.
+    ///
+    /// NSSplitView persists its subview frames under the autosave name SwiftUI
+    /// gives it and restores them whenever one is created. With the
+    /// right-to-left flip it saves the detail column at x = 0 instead of
+    /// beside the sidebar, and restoring that builds a split view wider than
+    /// the window: the sidebar hangs off the right edge and a blank strip
+    /// opens on the left. Hiding the sidebar from there shrinks the window
+    /// under a split view that still wants the old width, and the two fight
+    /// until AppKit throws for too many Update Constraints passes.
+    ///
+    /// Nothing is lost by discarding them: the sidebar has a fixed width and
+    /// its visibility is already restored from `sidebarUserOverride`. Must run
+    /// before a split view exists — once at launch, and on the way out so a
+    /// later rebuild finds nothing either.
+    static func discardSavedSplitViewFrames() {
+        let defaults = UserDefaults.standard
+        guard let bundleID = Bundle.main.bundleIdentifier,
+              let saved = defaults.persistentDomain(forName: bundleID) else { return }
+        for key in saved.keys where key.hasPrefix("NSSplitView Subview Frames ") {
+            defaults.removeObject(forKey: key)
         }
     }
 
