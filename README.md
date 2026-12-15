@@ -36,13 +36,13 @@ or delete stations.
 
 <img src="docs/screenshots/history.png" alt="Full window with the History drawer expanded below the player, listing four recent songs with rating icons" width="320">
 
-**Condensed** — art hides, metadata and controls remain.
+**Condensed** — art and volume hide; song, artist, album, station, transport, and progress remain.
 
-<img src="docs/screenshots/no-art.png" alt="Condensed window with album art hidden, showing song title, artist, album, transport, and progress" width="280">
+<img src="docs/screenshots/no-art.png" alt="Condensed window with album art hidden, showing song title, artist, album, station, transport controls, and progress" width="320">
 
 **Minimal** — just the transport row and progress bar.
 
-<img src="docs/screenshots/compact.png" alt="Minimal window showing only the transport controls and progress bar" width="280">
+<img src="docs/screenshots/compact.png" alt="Minimal window showing only the transport controls, actions menu, and progress bar" width="320">
 
 **Menu bar** — the current song as the menu-bar title, and a dropdown with
 Show Orpheus, Preferences, play / pause, next, thumbs, and the full station list.
