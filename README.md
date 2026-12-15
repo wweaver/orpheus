@@ -34,7 +34,7 @@ or delete stations.
 
 **History** — recently played songs, with how you rated each.
 
-<img src="docs/screenshots/history.png" alt="Window with the History drawer expanded, listing three recent songs with rating icons" width="320">
+<img src="docs/screenshots/history.png" alt="Full window with the History drawer expanded below the player, listing four recent songs with rating icons" width="320">
 
 **Condensed** — art hides, metadata and controls remain.
 
