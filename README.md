@@ -49,9 +49,14 @@ Show Orpheus, Preferences, play / pause, next, thumbs, and the full station list
 
 <img src="docs/screenshots/menu-bar.png" alt="Menu bar dropdown showing playback actions and a scrollable station list" width="220">
 
-**Desktop widget** — small, medium (shown), and large.
+**Desktop widget** — small, medium, and large. Small puts the art edge to edge
+with song, artist, play / pause, and skip on top; medium adds the station and
+thumbs; large adds the album and tired of song.
 
-<img src="docs/screenshots/widget.png" alt="Medium desktop widget showing album art, station, song, artist, progress, play/pause, skip, and thumbs buttons" width="344">
+<img src="docs/screenshots/widget-small.png" alt="Small desktop widget with album art filling the widget, song title and artist over it, play/pause and skip buttons, and a progress bar" width="164">
+<img src="docs/screenshots/widget-medium.png" alt="Medium desktop widget showing album art, station, song, artist, progress, play/pause, skip, and thumbs buttons" width="344">
+
+<img src="docs/screenshots/widget-large.png" alt="Large desktop widget showing station, large album art, song, artist, album, progress with times, play/pause, skip, thumbs, and tired-of-song buttons" width="344">
 
 ## Using it
 
